@@ -28,15 +28,18 @@ git push -u origin main
 
 | Mục | Giá trị |
 |-----|---------|
-| **Root Directory** | `SAAS1` |
+| **Root Directory** | *(để trống — deploy từ root repo)* |
 | **Framework Preset** | Other |
 | **Build Command** | *(để trống)* |
-| **Output Directory** | *(để trống hoặc `.`)* |
+| **Output Directory** | *(để trống)* |
 | **Install Command** | *(để trống)* |
 
 4. Bấm **Deploy**
 
 Sau vài phút bạn có URL dạng `https://engonow-xxx.vercel.app`.
+
+> **URL gốc `/` tự chuyển sang `/SAAS1/`** (file `vercel.json` ở root).  
+> Muốn app chạy thẳng tại `/` không có `/SAAS1`: Vercel → Settings → Root Directory → `SAAS1` → Redeploy.
 
 ### Bước 3 — Domain tùy chọn
 
