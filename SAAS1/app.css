@@ -1,0 +1,121 @@
+/* ============================================================
+   EngoNow Tuition Manager — Design Tokens & Base
+   Vibe: friendly, colorful, education. Rounded, soft, warm.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
+
+:root {
+  /* Brand */
+  --brand-navy:   #16235A;   /* deep trustworthy — sidebar, headings */
+  --brand-blue:   #2F6BFF;   /* primary actions, links */
+  --brand-blue-d: #2356D6;
+  --brand-coral:  #FF5B52;   /* EngoNow accent / energy */
+  --brand-amber:  #FFB020;   /* warmth, highlights */
+  --brand-teal:   #18B8A6;
+
+  /* Status (payment) */
+  --paid:      #14A05A;
+  --paid-bg:   #E6F6ED;
+  --due:       #E08600;
+  --due-bg:    #FFF3DD;
+  --overdue:   #E23B43;
+  --overdue-bg:#FDE7E8;
+  --zalo:      #0068FF;
+
+  /* Surfaces */
+  --bg:        #F4F6FB;
+  --surface:   #FFFFFF;
+  --surface-2: #FAFBFE;
+  --line:      #E7EBF3;
+  --line-2:    #EFF2F8;
+
+  /* Text */
+  --ink:       #16213D;
+  --ink-2:     #5A6685;
+  --ink-3:     #929CB8;
+
+  /* Accent themes can override these two */
+  --accent:        var(--brand-blue);
+  --accent-deep:   var(--brand-navy);
+  --accent-soft:   #EAF1FF;
+
+  /* Shape & shadow */
+  --r-sm: 9px;
+  --r:    14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --shadow-sm: 0 1px 2px rgba(22,35,90,.06), 0 1px 3px rgba(22,35,90,.04);
+  --shadow:    0 4px 14px rgba(22,35,90,.07), 0 1px 4px rgba(22,35,90,.04);
+  --shadow-lg: 0 18px 48px rgba(22,35,90,.16);
+
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --display: 'Fraunces', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #D6DCEA; border-radius: 20px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #C2CADD; }
+
+/* Tabular numbers for money/counts */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- Reusable atoms ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; line-height: 1;
+  padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+}
+.badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+.badge.paid    { color: var(--paid);    background: var(--paid-bg); }
+.badge.paid .dot    { background: var(--paid); }
+.badge.due     { color: var(--due);     background: var(--due-bg); }
+.badge.due .dot     { background: var(--due); }
+.badge.overdue { color: var(--overdue); background: var(--overdue-bg); }
+.badge.overdue .dot { background: var(--overdue); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 600; font-size: 14px; line-height: 1;
+  padding: 11px 16px; border-radius: var(--r-sm);
+  border: 1px solid transparent; background: var(--surface); color: var(--ink);
+  transition: transform .08s ease, background .15s ease, box-shadow .15s ease, border-color .15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px -6px var(--accent); }
+.btn.primary:hover { background: var(--brand-blue-d); }
+.btn.ghost { background: var(--surface); border-color: var(--line); color: var(--ink-2); }
+.btn.ghost:hover { border-color: #CDD6E8; color: var(--ink); }
+.btn.zalo { background: var(--zalo); color: #fff; }
+.btn.zalo:hover { filter: brightness(.95); }
+.btn.sm { padding: 8px 12px; font-size: 13px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+}
+
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; border-radius: 50%;
+  font-size: 13px; flex: none; letter-spacing: .2px;
+}
+
+/* Soft focus ring */
+.focusable:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
+
+/* Fade-in for view transitions */
+@keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.view-in { animation: viewIn .28s cubic-bezier(.2,.7,.2,1); }
+@keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
